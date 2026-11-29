@@ -16,7 +16,7 @@ from tnp.data.synthetic import SyntheticBatch
 from tnp_crps.models.tnp_crps import DirectTNP
 from tnp_crps.utils.np_functions import np_pred_fn
 
-from evaluate_gaussian_controls import _load_learned_sources
+from experiments.gaussian_controls.evaluate_gaussian_controls import _load_learned_sources
 from evaluation.common import (
     apply_eval_dataset_overrides,
     apply_eval_kernel,

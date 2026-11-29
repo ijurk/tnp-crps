@@ -18,7 +18,7 @@ from omegaconf import OmegaConf
 
 from tnp.data.synthetic import SyntheticBatch
 
-from evaluate_binary_fork_conditioning import _paired_variants
+from experiments.binary_fork.evaluate_binary_fork_conditioning import _paired_variants
 from evaluation.common import (
     apply_eval_dataset_overrides,
     load_merged_config,
@@ -1292,7 +1292,7 @@ def build_coherence_cache(
 def main() -> None:
     args = parse_args()
 
-    repo_root = Path(__file__).resolve().parents[1]
+    repo_root = Path(__file__).resolve().parents[2]
     os.chdir(repo_root)
 
     cfg = _load_yaml(args.config)
