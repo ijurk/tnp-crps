@@ -42,3 +42,5 @@ slurm-*.out
 wandb_cache/
 
 wandb_data/
+
+wandb_config/
