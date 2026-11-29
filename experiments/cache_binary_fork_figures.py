@@ -19,7 +19,7 @@ from omegaconf import OmegaConf
 from tnp.data.synthetic import SyntheticBatch
 
 from evaluate_binary_fork_conditioning import _paired_variants
-from evaluate_synthetic_1d import (
+from evaluation.common import (
     apply_eval_dataset_overrides,
     load_merged_config,
     move_batch_to_device,

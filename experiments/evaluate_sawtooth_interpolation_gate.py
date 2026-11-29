@@ -13,8 +13,8 @@ import torch
 from hydra.utils import instantiate
 from omegaconf import OmegaConf
 
-from evaluate_synthetic_1d import move_batch_to_device, sample_model
-from plot_synthetic_1d_functions import load_models
+from evaluation.common import move_batch_to_device, sample_model
+from evaluation.common import load_models
 from evaluation.autoregressive import autoregressive_sample_model
 
 

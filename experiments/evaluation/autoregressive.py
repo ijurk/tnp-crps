@@ -566,3 +566,55 @@ def denoise_autoregressive_samples(
         num_queries,
         dy,
     ).contiguous()
+
+
+@torch.no_grad()
+def denoise_ar_samples_in_chunks(
+    *,
+    model,
+    ar_batch: Batch,
+    raw_samples: torch.Tensor,
+    query_xt: torch.Tensor,
+    num_denoise_samples: int,
+    chunk_size: int,
+) -> torch.Tensor:
+    """Denoise AR rollout paths in memory-safe sample chunks."""
+    if raw_samples.ndim != 4:
+        raise ValueError(
+            "Expected raw_samples [M, B, K, Dy], "
+            f"got {tuple(raw_samples.shape)}."
+        )
+
+    chunk_size = int(chunk_size)
+
+    if chunk_size < 1:
+        raise ValueError(
+            f"chunk_size must be at least 1, got {chunk_size}."
+        )
+
+    chunks = []
+
+    for start in range(
+        0,
+        raw_samples.shape[0],
+        chunk_size,
+    ):
+        end = min(
+            start + chunk_size,
+            raw_samples.shape[0],
+        )
+
+        chunk = denoise_autoregressive_samples(
+            model=model,
+            batch=ar_batch,
+            ar_samples=raw_samples[start:end],
+            query_xt=query_xt,
+            num_denoise_samples=num_denoise_samples,
+        )
+
+        chunks.append(chunk)
+
+    return torch.cat(
+        chunks,
+        dim=0,
+    ).contiguous()

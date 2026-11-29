@@ -15,7 +15,7 @@ from omegaconf import OmegaConf
 
 from tnp.data.synthetic import SyntheticBatch
 
-from evaluate_synthetic_1d import load_merged_config, move_batch_to_device
+from evaluation.common import load_merged_config, move_batch_to_device
 from evaluation.predictive_sampling import (
     sample_model_chunked,
     sampling_seed,

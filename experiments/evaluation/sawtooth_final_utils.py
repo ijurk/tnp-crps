@@ -13,7 +13,7 @@ import torch
 from hydra.utils import instantiate
 from omegaconf import OmegaConf
 
-from evaluate_synthetic_1d import load_merged_config, load_model_state
+from evaluation.common import load_merged_config, load_model_state
 
 
 def git_value(args: List[str]) -> str | None:

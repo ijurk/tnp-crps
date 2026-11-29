@@ -16,10 +16,10 @@ from omegaconf import OmegaConf
 
 from tnp_crps.data.sawtooth import SawtoothGroundTruthPredictor
 
-from evaluate_synthetic_1d import move_batch_to_device
+from evaluation.common import move_batch_to_device
 from evaluation.autoregressive import autoregressive_sample_model
 from evaluation.sawtooth_final_utils import load_sources, runtime_metadata
-from plot_synthetic_1d_ar_functions import denoise_ar_samples_in_chunks
+from evaluation.autoregressive import denoise_ar_samples_in_chunks
 
 
 CHOICES = ("trajectories", "ar", "all")

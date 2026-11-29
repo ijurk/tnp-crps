@@ -17,7 +17,7 @@ from tnp_crps.models.tnp_crps import DirectTNP
 from tnp_crps.utils.np_functions import np_pred_fn
 
 from evaluate_gaussian_controls import _load_learned_sources
-from evaluate_synthetic_1d import (
+from evaluation.common import (
     apply_eval_dataset_overrides,
     apply_eval_kernel,
     load_merged_config,
